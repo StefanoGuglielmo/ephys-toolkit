@@ -1,0 +1,12 @@
+name: ephys_toolkit
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - tk
+  - pytest
+  - pip:
+      - -r requirements.txt

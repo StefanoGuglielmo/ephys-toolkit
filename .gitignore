@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tools and editors
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Data and results: keep recordings and exports out of the repository
+ephys_synthetic/
+processed/
+*_results.xlsx
+*.npz
+*.dat
+*.bin
+Record Node*/
+
+# PyInstaller self-test output
+selftest.log
