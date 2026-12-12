@@ -297,8 +297,25 @@ tests/                pytest suite
 docs/                 code map, validation notes, open issues and README images
 packaging/            PyInstaller spec for the Windows release
 .github/workflows/    tests on every push, Windows build on version tags
+CITATION.cff          citation metadata
 run_preprocessing.py, run_suite.py, *.bat   launchers
 ```
+
+## Citation
+
+If you use ephys_toolkit in your research, please cite it. GitHub's *Cite this repository* button, in the sidebar of the repository page, gives the reference in APA and BibTeX from [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@software{guglielmo_ephys_toolkit,
+  author  = {Guglielmo, Stefano},
+  title   = {ephys_toolkit},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/StefanoGuglielmo/ephys-toolkit}
+}
+```
+
+The toolkit relies on [SpikeInterface](https://github.com/SpikeInterface/spikeinterface) and [MountainSort5](https://github.com/flatironinstitute/mountainsort5); please also cite them when you use the spike sorting.
 
 ## Licence
 

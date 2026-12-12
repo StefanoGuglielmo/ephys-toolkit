@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use ephys_toolkit in your research, please cite it as below."
+type: software
+title: "ephys_toolkit"
+abstract: >-
+  Desktop applications for in-vivo extracellular recordings in freely moving
+  mice: preprocessing and LED synchronisation with the behaviour video, spike
+  detection and sorting, LFP, phase locking, cross-frequency coupling,
+  population, spatial and neural trajectory analyses, and mouse-level group
+  statistics.
+authors:
+  - family-names: "Guglielmo"
+    given-names: "Stefano"
+    orcid: "https://orcid.org/0009-0005-8892-966X"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/StefanoGuglielmo/ephys-toolkit"
+keywords:
+  - electrophysiology
+  - neuroscience
+  - spike sorting
+  - local field potential
