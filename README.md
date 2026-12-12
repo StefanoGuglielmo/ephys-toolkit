@@ -57,7 +57,7 @@ Both applications have a sidebar with the numbered steps (preprocessing) or page
 python scripts/make_synthetic_data.py --mice 8 --minutes 5
 ```
 
-Each mouse has a broadband 20 kHz recording (CA1 and PFC, 4 channels each, one noisy channel and an LED channel with two pulses) that is run through the preprocessing, object-exploration bouts, a DeepLabCut-style tracking file with tracking errors, and a camera whose clock drifts by up to ±800 ppm. The units include CA1 place cells, a theta-locked interneuron, object-responsive and head-direction PFC cells, and the LFP has theta–gamma coupling. Half of the mice ("treated") have weaker theta, weaker theta locking and wider place fields. `ground_truth.json` in each mouse folder records what was simulated and `README.txt` lists the settings to use in the suite. The raw recording is kept for the first mouse so that the preprocessing can be tried on it.
+Each mouse has a broadband 20 kHz recording (CA1 and PFC, 4 channels each, one noisy channel and an LED channel with two pulses) that is run through the preprocessing, object-exploration bouts, a DeepLabCut-style tracking file with tracking errors, and a camera whose clock drifts by up to ±800 ppm. The units include CA1 place cells, a theta-locked interneuron, object-responsive and head-direction PFC cells, and the LFP has theta-gamma coupling. Half of the mice ("treated") have weaker theta, weaker theta locking and wider place fields. `ground_truth.json` in each mouse folder records what was simulated and `README.txt` lists the settings to use in the suite. The raw recording is kept for the first mouse so that the preprocessing can be tried on it.
 
 ## 1. Preprocessing
 
@@ -116,8 +116,8 @@ Choose the ephys folder (or a single mouse folder), select the mouse and load th
 
 | Signal | Processing |
 |---|---|
-| LFP | 0.5–150 Hz band-pass, downsampled to about 1 kHz |
-| Spike band | 600–6000 Hz band-pass, median reference |
+| LFP | 0.5-150 Hz band-pass, downsampled to about 1 kHz |
+| Spike band | 600-6000 Hz band-pass, median reference |
 
 The median reference is computed over all analysis channels. Tick *Median reference within each region* when regions are on different probes or shanks; channels without a region then form their own group. With alpha = 1 (full subtraction) the reference is applied in chunks; other values load the whole recording into memory.
 
@@ -177,8 +177,8 @@ Tracking must be processed again after LED events or timestamps are added; the s
 | 3 | Analysis windows | Whole recording, a time interval or behavioural epochs; channel and unit groups |
 | 4 | Firing rates | Rates by channel, unit, region, cell type and label; PETHs and rasters |
 | 5 | LFP power | Welch spectra, absolute and relative band power |
-| 6 | Phase locking | Spike–LFP phase locking (PPC, MVL) with time-shift surrogates, epoch bootstrap and FDR correction |
-| 7 | Cross-frequency | Phase–amplitude coupling: modulation index, comodulograms, amplitude profiles |
+| 6 | Phase locking | Spike-LFP phase locking (PPC, MVL) with time-shift surrogates, epoch bootstrap and FDR correction |
+| 7 | Cross-frequency | Phase-amplitude coupling: modulation index, comodulograms, amplitude profiles |
 | 8 | Spectrogram | Time-resolved power around behavioural epochs, normalised to a baseline |
 | 9 | Autocorrelograms | Autocorrelograms, bursting and theta rhythmicity |
 | 10 | Population & decoding | Population vectors, PCA and cross-validated decoding of behavioural labels |
@@ -207,7 +207,7 @@ Tracking must be processed again after LED events or timestamps are added; the s
 1. Load the mouse on page 1 and check the frame rate and synchronisation.
 2. On page 2, detect multiunit activity or sort single units and curate them.
 3. On page 3, choose the windows to analyse and the channel or unit groups.
-4. Run the analyses on pages 4–10; with tracking, process it on page 11 and run the spatial analyses on page 12.
+4. Run the analyses on pages 4-10; with tracking, process it on page 11 and run the spatial analyses on page 12.
 5. Export each analysis, repeat for every mouse, then compare mice on page 14.
 
 Spike detection, sorting and filtering are done once on the whole recording. The windows chosen on page 3 only select which samples enter an analysis, so the choice of epochs cannot change which spikes exist.
@@ -246,7 +246,7 @@ mouse_c,treated
 
 The newest export of each analysis is used by default (or all of them, if selected) and the results are merged into tables with `mouse`, `mouse_group` and `label` columns.
 
-Statistics are done at the mouse level: channels, units and windows are averaged within each animal first, which avoids pseudoreplication. Groups and paired labels are compared with permutation tests on the mouse means, with Benjamini–Hochberg correction; the smallest attainable p-value is reported when the number of mice limits it. Behavioural measures from the tracking are correlated with the electrophysiological ones when at least five mice are available.
+Statistics are done at the mouse level: channels, units and windows are averaged within each animal first, which avoids pseudoreplication. Groups and paired labels are compared with permutation tests on the mouse means, with Benjamini-Hochberg correction; the smallest attainable p-value is reported when the number of mice limits it. Behavioural measures from the tracking are correlated with the electrophysiological ones when at least five mice are available.
 
 ## 4. Regions and channel groups
 
@@ -264,7 +264,7 @@ Regions are defined in the preprocessing and are not restricted to a fixed list.
 
 ## Tests
 
-The tests build synthetic recordings with known spike times, phase locking, theta–gamma coupling and place fields, and check that the analyses recover them; they also run every export and the group analysis end to end.
+The tests build synthetic recordings with known spike times, phase locking, theta-gamma coupling and place fields, and check that the analyses recover them; they also run every export and the group analysis end to end.
 
 ```bash
 python -m pytest tests

@@ -14,12 +14,12 @@ False-positive rates on 3,000 null datasets per scenario (Poisson and bursty spi
 
 | Nominal level | Normal fit to the PPC | Gaussian fit to the phase sums (used) |
 |---|---|---|
-| p < 0.002 | 0.0020–0.0153 | 0.0000–0.0023 |
-| p < 0.0005 | 0.0000–0.0123 | 0.0000–0.0010 |
+| p < 0.002 | 0.0020-0.0153 | 0.0000-0.0023 |
+| p < 0.0005 | 0.0000-0.0123 | 0.0000-0.0010 |
 
 A gamma fit to the PPC values was also tested and rejected (up to 50× too liberal). `surrogate_tail="normal_ppc"` in `phase.run_phase_locking` gives the normal fit, for comparison.
 
-With time-shift surrogates, P(observed > all 100 surrogates) under the null was 0.011–0.018 instead of 1/101 = 0.0099, because surrogates from nearby shifts are correlated; evenly spaced shifts did not help. The effect is at most 2× at the 1/(N+1) level and applies to every shift-based test in the toolkit (phase locking, cross-frequency coupling, spatial shuffles).
+With time-shift surrogates, P(observed > all 100 surrogates) under the null was 0.011-0.018 instead of 1/101 = 0.0099, because surrogates from nearby shifts are correlated; evenly spaced shifts did not help. The effect is at most 2× at the 1/(N+1) level and applies to every shift-based test in the toolkit (phase locking, cross-frequency coupling, spatial shuffles).
 
 ### Video clock
 
@@ -31,7 +31,7 @@ On a simulated place cell recorded with a camera 0.5% fast over 400 s, the uncor
 
 ### Synthetic dataset
 
-On the dataset from `scripts/make_synthetic_data.py`: sorted CA1 units are ≥ 90% pure (true units are often split into 2–3 clusters, to be merged during curation), place-field centres are within ~3 cm, theta phases are recovered for pyramidal cells (~0°) and the interneuron (91°, truth 90°), as is the head-direction preference (212°, truth 212°); position decoding reaches 11 cm median error (24 cm shuffled), the video clock drift is corrected, and the group differences between control and treated mice are detected.
+On the dataset from `scripts/make_synthetic_data.py`: sorted CA1 units are ≥ 90% pure (true units are often split into 2-3 clusters, to be merged during curation), place-field centres are within ~3 cm, theta phases are recovered for pyramidal cells (~0°) and the interneuron (91°, truth 90°), as is the head-direction preference (212°, truth 212°); position decoding reaches 11 cm median error (24 cm shuffled), the video clock drift is corrected, and the group differences between control and treated mice are detected.
 
 ### Median reference with tetrode-like channel groups
 
@@ -39,7 +39,7 @@ With two 4-channel groups and units visible on all 4 channels of their group, th
 
 ### Spike sorting reproducibility
 
-MountainSort5 is not deterministic: on the same synthetic recording, repeated sortings returned 6–8 CA1 units. Curate and save a sorting once, and reload it, rather than re-sorting before each analysis.
+MountainSort5 is not deterministic: on the same synthetic recording, repeated sortings returned 6-8 CA1 units. Curate and save a sorting once, and reload it, rather than re-sorting before each analysis.
 
 ## Open issues
 
@@ -58,8 +58,8 @@ MountainSort5 is not deterministic: on the same synthetic recording, repeated so
 
 ### Analyses worth adding
 
-8. Sharp-wave ripple detection (150–250 Hz envelope, threshold and duration criteria, immobility gating) and ripple-triggered firing. Needs a higher LFP cut-off than the current 150 Hz.
-9. Theta phase precession of place cells (circular–linear regression, Kempter et al. 2012).
+8. Sharp-wave ripple detection (150-250 Hz envelope, threshold and duration criteria, immobility gating) and ripple-triggered firing. Needs a higher LFP cut-off than the current 150 Hz.
+9. Theta phase precession of place cells (circular-linear regression, Kempter et al. 2012).
 10. Cell assemblies (PCA + ICA, Lopes-dos-Santos et al. 2013) and their reactivation during ripples or rest.
 11. Replay: Bayesian decoding of ripple events with shuffle-based scoring.
 12. Behavioural and sleep state: running vs immobility from speed, theta/delta ratio for REM and NREM in rest sessions, so that every analysis can be split by state.

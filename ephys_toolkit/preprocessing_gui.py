@@ -276,7 +276,7 @@ class App(tk.Tk):
         self.car_region_var = tk.BooleanVar(value=False)
         self._entry(spk, "Bandpass min (Hz)", self.spk_min_var, 0, 0)
         self._entry(spk, "Bandpass max (Hz)", self.spk_max_var, 0, 2)
-        self._entry(spk, "CAR alpha (0–1)", self.car_var, 0, 4)
+        self._entry(spk, "CAR alpha (0-1)", self.car_var, 0, 4)
         ttk.Checkbutton(spk, text="Median reference within each region", variable=self.car_region_var).grid(
             row=0, column=6, sticky="w", padx=8)
         ttk.Label(spk, text="alpha=1: full median subtraction (lazy, memory-safe). "
@@ -568,7 +568,7 @@ class App(tk.Tk):
         ax.set_ylim(-(len(chans) - 0.3) * step, 1.2 * step)
         ax.set_xlim(t0, t0 + x.shape[0] / fs)
         ax.set_xlabel("Time since LED (s)")
-        ax.set_title(f"{label} — {len(chans)} channels (offset step ≈ {step:.0f} µV)")
+        ax.set_title(f"{label} - {len(chans)} channels (offset step ≈ {step:.0f} µV)")
         self.qc_canvas.draw_idle()
 
     def run_processing(self):

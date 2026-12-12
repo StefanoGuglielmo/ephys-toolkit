@@ -8,7 +8,7 @@
 | `ephys_toolkit/spikes.py` | multiunit detection, channel QC, groups, rates, PETH |
 | `ephys_toolkit/sorting.py` | MountainSort5 single units, quality metrics, curation, Phy export/import |
 | `ephys_toolkit/lfp.py` | LFP spectra and band power |
-| `ephys_toolkit/phase.py` | spike–LFP phase locking |
+| `ephys_toolkit/phase.py` | spike-LFP phase locking |
 | `ephys_toolkit/extra.py` | cross-frequency coupling, spectrogram, autocorrelograms and bursting, population vectors and decoding |
 | `ephys_toolkit/spatial.py` | tracking import (DeepLabCut or per-coordinate CSV) and cleaning, place and head-direction tuning, position decoding |
 | `ephys_toolkit/trajectory.py` | neural trajectories and theta-cycle-locked trajectories |

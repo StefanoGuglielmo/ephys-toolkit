@@ -106,8 +106,8 @@ NAV_SUBTITLES = {
     3: "Choose what to analyse (whole recording, an interval or behavioural epochs) and the channel or unit groups.",
     4: "Firing rates per channel, unit, region and behavioural label, PETHs and rasters.",
     5: "Welch spectra, absolute and relative band power.",
-    6: "Spike–LFP phase locking (PPC, MVL) with surrogate statistics and FDR correction.",
-    7: "Phase–amplitude coupling: modulation index, comodulograms and amplitude profiles.",
+    6: "Spike-LFP phase locking (PPC, MVL) with surrogate statistics and FDR correction.",
+    7: "Phase-amplitude coupling: modulation index, comodulograms and amplitude profiles.",
     8: "Time-resolved power around behavioural epochs, normalised to a baseline.",
     9: "Autocorrelograms, bursting and theta rhythmicity of spike trains.",
     10: "Population vectors, PCA and cross-validated decoding of behavioural labels.",
@@ -160,7 +160,7 @@ class FigureView(ttk.Frame):
 
         bar = ttk.Frame(self)
         bar.pack(side="top", fill="x")
-        for text, cmd, w in (("Fit", self.fit, 5), ("−", lambda: self.zoom(1 / ZOOM_STEP), 3),
+        for text, cmd, w in (("Fit", self.fit, 5), ("-", lambda: self.zoom(1 / ZOOM_STEP), 3),
                              ("+", lambda: self.zoom(ZOOM_STEP), 3), ("100%", lambda: self.set_zoom(1.0), 6)):
             ttk.Button(bar, text=text, width=w, command=cmd, style="Tool.TButton").pack(side="left", padx=1, pady=2)
         self.zoom_var = tk.StringVar(value="")
@@ -752,7 +752,7 @@ class Suite(tk.Tk):
         mb = ttk.Menubutton(top, text="Display")
         menu = tk.Menu(mb, tearoff=False)
         menu.add_command(label="Larger text", accelerator="Ctrl +", command=lambda: self.ui_zoom(1))
-        menu.add_command(label="Smaller text", accelerator="Ctrl −", command=lambda: self.ui_zoom(-1))
+        menu.add_command(label="Smaller text", accelerator="Ctrl -", command=lambda: self.ui_zoom(-1))
         menu.add_separator()
         menu.add_checkbutton(label="Plots in a separate large window", variable=self.big_var,
                              command=self.guard(self._apply_plot_mode))
@@ -793,7 +793,7 @@ class Suite(tk.Tk):
             row=0, column=4, sticky="w", padx=8)
         ttk.Label(sync, justify="left", style="Hint.TLabel", wraplength=1150, text=(
             "The saved spike band starts at the LED onset (t = 0), like the LFP. Behaviour frames are converted "
-            "with t = (frame − LED frame) / fps, then to samples at the spike-band sampling rate. With several LED events "
+            "with t = (frame - LED frame) / fps, then to samples at the spike-band sampling rate. With several LED events "
             "(one row per event in LED_info.csv, events saved by the preprocessing) the video clock is fitted to the "
             "recording clock, which corrects drift; video_timestamps.csv (frame, time_s) corrects irregular frame intervals.")
                   ).grid(row=1, column=0, columnspan=6, sticky="w", padx=4, pady=4)
@@ -814,7 +814,7 @@ class Suite(tk.Tk):
         ttk.Label(tab, style="Note.TLabel", justify="left", wraplength=1200, text=(
             "Multiunit events are detected ONCE on the ENTIRE recording, with a fixed threshold per channel "
             "(k × noise sigma of the whole recording). Epochs are applied afterwards on page 3, only to count the "
-            "stored events — so the choice of epochs cannot bias which events exist.")).pack(
+            "stored events - so the choice of epochs cannot bias which events exist.")).pack(
             anchor="w", padx=10, pady=(8, 2))
 
         pf = ttk.LabelFrame(tab, text="Detection parameters")
@@ -1021,7 +1021,7 @@ class Suite(tk.Tk):
         ttk.Label(gf, text="Exclude channels").grid(row=0, column=0, sticky="w", padx=4, pady=3)
         ttk.Entry(gf, textvariable=self.excl_var, width=40).grid(row=0, column=1, sticky="w", padx=4)
         self._button(gf, "Fill from QC flags", self.fill_excluded).grid(row=0, column=2, padx=4)
-        ttk.Label(gf, style="Hint.TLabel", text="e.g. CH6, CH12 — removed from every group (noisy / dead wires)").grid(
+        ttk.Label(gf, style="Hint.TLabel", text="e.g. CH6, CH12 - removed from every group (noisy / dead wires)").grid(
             row=0, column=3, sticky="w", padx=8)
         ttk.Label(gf, text="Custom groups").grid(row=1, column=0, sticky="w", padx=4, pady=3)
         ttk.Entry(gf, textvariable=self.custom_var, width=70).grid(row=1, column=1, columnspan=2, sticky="we", padx=4)
@@ -1793,7 +1793,7 @@ class Suite(tk.Tk):
             vars_.append(vs)
             ttk.Entry(parent, textvariable=vs[0], width=14).grid(row=0, column=i * 4, padx=4, pady=3)
             ttk.Entry(parent, textvariable=vs[1], width=6).grid(row=0, column=i * 4 + 1)
-            ttk.Label(parent, text="–").grid(row=0, column=i * 4 + 2)
+            ttk.Label(parent, text="-").grid(row=0, column=i * 4 + 2)
             ttk.Entry(parent, textvariable=vs[2], width=6).grid(row=0, column=i * 4 + 3, padx=(0, 12))
         return vars_
 
@@ -1817,7 +1817,7 @@ class Suite(tk.Tk):
         tab = self._new_tab(self.nb, "5. LFP power")
         ttk.Label(tab, style="Note.TLabel", justify="left", wraplength=1200, text=(
             "Band power / PSD of the LFP on EXACTLY the windows chosen on page 3 (whole recording, interval, or "
-            "behaviour epochs — including 'starts at exploration start' epochs), so LFP power, spike rates and "
+            "behaviour epochs - including 'starts at exploration start' epochs), so LFP power, spike rates and "
             "phase locking describe the same stretches of data.")).pack(anchor="w", padx=10, pady=(8, 2))
         self.lfp_info_var = tk.StringVar(value="No mouse loaded.")
         ttk.Label(tab, textvariable=self.lfp_info_var, style="Hint.TLabel").pack(anchor="w", padx=10)
@@ -3118,7 +3118,7 @@ class Suite(tk.Tk):
         d, pv = res.decoder, res.pv_stats
         auc = f", AUC {d['auc']:.2f}" if np.isfinite(d["auc"]) else ""
         self.pop_info.set(f"Decoder: balanced accuracy {d['balanced_accuracy']:.2f} (chance {d['chance_balanced']:.2f}{auc}), "
-                          f"permutation p = {d['p_perm']:.3f}  |  population vectors: within − between label correlation = "
+                          f"permutation p = {d['p_perm']:.3f}  |  population vectors: within - between label correlation = "
                           f"{pv['within_minus_between']:.2f}, p = {pv['p_perm']:.3f}  |  {d['n_units']} units, {d['n_epochs']} epochs")
         self.log("=== Population / decoder done ===")
         self.nb.select(9)
