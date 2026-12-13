@@ -27,3 +27,6 @@ Record Node*/
 
 # PyInstaller self-test output
 selftest.log
+
+# Internal notes
+docs/development_notes.md

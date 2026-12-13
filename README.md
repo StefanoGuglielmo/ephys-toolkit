@@ -121,7 +121,7 @@ Choose the ephys folder (or a single mouse folder), select the mouse and load th
 
 The median reference is computed over all analysis channels. Tick *Median reference within each region* when regions are on different probes or shanks; channels without a region then form their own group. With alpha = 1 (full subtraction) the reference is applied in chunks; other values load the whole recording into memory.
 
-The median reference assumes that a spike appears on a small share of the referenced channels. With tetrodes or few channels per group it subtracts part of each spike from itself and adds an inverted copy to the other channels, and the preprocessing warns when a median reference covers fewer than 16 channels (see [`docs/development_notes.md`](docs/development_notes.md)).
+The median reference assumes that a spike appears on a small share of the referenced channels. With tetrodes or few channels per group it subtracts part of each spike from itself and adds an inverted copy to the other channels, and the preprocessing warns when a median reference covers fewer than 16 channels.
 
 ### Output
 
@@ -252,16 +252,6 @@ Statistics are done at the mouse level: channels, units and windows are averaged
 
 Regions are defined in the preprocessing and are not restricted to a fixed list. Each region gives a spike group with all its channels or units, an LFP source (`<region>_avg`, the mean of its channels) and a colour in the figures. Analyses that compare regions are skipped when only one is available.
 
-## 5. Notes and limitations
-
-- The toolkit has been developed and checked on simulated recordings (`tests/`, `scripts/make_synthetic_data.py`). Check parameters and results on your own data before drawing biological conclusions.
-- Multiunit groups mix several neurons; cell-level conclusions (place cells, trajectories of single neurons) need sorted units.
-- Single-unit sorting assumes small channel groups such as tetrodes; linear or high-density probes would need their geometry and sorting per shank.
-- Place-cell and head-direction significance use time-shift shuffles of the spike train. Phase-locking p-values are FDR-corrected; when the observed PPC exceeds every surrogate, the p-value is extrapolated from a Gaussian fitted to the surrogate phase sums (details and simulations in [`docs/development_notes.md`](docs/development_notes.md)).
-- Neural trajectory metrics depend on bin size, smoothing and the number of units, so compare them only between analyses with the same settings.
-- The mains frequency (default 50 Hz) is set separately on the LFP power, phase-locking, cross-frequency and spectrogram pages.
-- With a single LED event and no frame timestamps, the video is aligned with a constant frame rate and camera drift is not corrected.
-
 ## Tests
 
 The tests build synthetic recordings with known spike times, phase locking, theta-gamma coupling and place fields, and check that the analyses recover them; they also run every export and the group analysis end to end.
@@ -270,31 +260,13 @@ The tests build synthetic recordings with known spike times, phase locking, thet
 python -m pytest tests
 ```
 
-## Building the Windows release
-
-`packaging/ephys_toolkit.spec` builds both applications with PyInstaller into one folder, `dist/ephys_toolkit/`:
-
-```bash
-pip install pyinstaller==6.22.3 pyinstaller-hooks-contrib==2026.11
-pyinstaller --noconfirm packaging/ephys_toolkit.spec
-```
-
-The workflow in `.github/workflows/release.yml` does this on GitHub. Pushing a version tag that matches `ephys_toolkit.__version__` builds the applications on Windows, runs the tests, checks the executables and attaches the zip to a new release:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-*Run workflow* on the Actions page builds the same zip as a downloadable artifact without making a release. Either executable started with `--self-test` checks that every module loads and the window opens; `--self-test full` also runs detection, an LFP analysis with Excel export and a short sorting on simulated data. Both write `selftest.log` in the current folder.
-
 ## Repository layout
 
 ```
 ephys_toolkit/        the package (see docs/code_map.md)
 scripts/              synthetic dataset generator
 tests/                pytest suite
-docs/                 code map, validation notes, open issues and README images
+docs/                 code map and README images
 packaging/            PyInstaller spec for the Windows release
 .github/workflows/    tests on every push, Windows build on version tags
 CITATION.cff          citation metadata
